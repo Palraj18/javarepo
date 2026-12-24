@@ -12,12 +12,12 @@ pipeline {
                 // 'publishHTML' step takes a 'target' nested object
                 publishHTML([
                     target: [
-                        allowMissing: true,
+                        allowMissing: false,
                         alwaysLinkToLastBuild: false,
                         keepAll: false,
                         reportDir: '.',
-                        reportFiles: 'love.html',
-                        reportName: 'My html report'
+                        reportFiles: 'hello.html',
+                        reportName: 'Jenkins greeting report'
                     ]
                 ])
             }
