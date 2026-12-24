@@ -9,17 +9,30 @@ pipeline {
         }
         stage('Checkout') {
             steps {
-                git "https://github.com/Palraj18/javarepo"
+                git url: 'https://github.com/Palraj18/javarepo.git'
             }
         }
-     stage('Build') {
+        stage('Build') {
             steps {
-                bat "javac Hello.java"
-            }}
-     stage('Execute') {
-            steps {
-                bat "java Hello.java"
+                script {
+                    if (isUnix()) {
+                        sh 'javac Hello.java'
+                    } else {
+                        bat 'javac Hello.java'
+                    }
+                }
             }
-     }
+        }
+        stage('Execute') {
+            steps {
+                script {
+                    if (isUnix()) {
+                        sh 'java -cp . Hello'
+                    } else {
+                        bat 'java -cp . Hello'
+                    }
+                }
+            }
+        }
     }
 }
